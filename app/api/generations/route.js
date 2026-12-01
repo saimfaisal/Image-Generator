@@ -42,11 +42,11 @@ export async function POST(request) {
     const parsed = await parseBody(request, generationCreateSchema);
     if (parsed.projectId) await requireOwnedProject(parsed.projectId, user.id);
     const provider = getImageProvider();
-    const model = parsed.model || process.env.GOOGLE_IMAGE_MODEL || process.env.AI_MODEL || "gemini-3.1-flash-image";
     const [width, height] = dimensions[parsed.aspectRatio];
+    const model = parsed.model || (typeof provider.model === "function" ? provider.model() : null) || process.env.GOOGLE_IMAGE_MODEL || process.env.AI_MODEL || "gemini-3.1-flash-image";
     generation = await prisma.generation.create({ data: { prompt: parsed.prompt, provider: provider.id, model, status: "PENDING", width, height, aspectRatio: parsed.aspectRatio, quality: parsed.quality, imageCount: parsed.imageCount, userId: user.id, projectId: parsed.projectId || null } });
     await prisma.generation.update({ where: { id: generation.id }, data: { status: "PROCESSING" } });
-    const outputs = await withTimeout(provider.generate({ prompt: parsed.prompt, aspectRatio: parsed.aspectRatio, quality: parsed.quality, imageCount: parsed.imageCount, model }), 30_000);
+    const outputs = await withTimeout(provider.generate({ prompt: parsed.prompt, aspectRatio: parsed.aspectRatio, quality: parsed.quality, imageCount: parsed.imageCount, model, width, height }), 30_000);
     const stored = await Promise.all(outputs.map((output) => storeGeneratedImage(output)));
     const updated = await prisma.$transaction(async (transaction) => {
       const result = await transaction.generation.update({ where: { id: generation.id }, data: { status: "COMPLETED", outputUrl: stored[0]?.url || null, outputUrls: stored.map((item) => item.url), completedAt: new Date(), errorMessage: null } });
