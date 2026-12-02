@@ -46,7 +46,7 @@ export async function POST(request) {
     const model = parsed.model || (typeof provider.model === "function" ? provider.model() : null) || process.env.GOOGLE_IMAGE_MODEL || process.env.AI_MODEL || "gemini-3.1-flash-image";
     generation = await prisma.generation.create({ data: { prompt: parsed.prompt, provider: provider.id, model, status: "PENDING", width, height, aspectRatio: parsed.aspectRatio, quality: parsed.quality, imageCount: parsed.imageCount, userId: user.id, projectId: parsed.projectId || null } });
     await prisma.generation.update({ where: { id: generation.id }, data: { status: "PROCESSING" } });
-    const outputs = await withTimeout(provider.generate({ prompt: parsed.prompt, aspectRatio: parsed.aspectRatio, quality: parsed.quality, imageCount: parsed.imageCount, model, width, height }), 30_000);
+    const outputs = await withTimeout(provider.generate({ prompt: parsed.prompt, aspectRatio: parsed.aspectRatio, quality: parsed.quality, imageCount: parsed.imageCount, model, width, height }), 50_000);
     const stored = await Promise.all(outputs.map((output) => storeGeneratedImage(output)));
     const updated = await prisma.$transaction(async (transaction) => {
       const result = await transaction.generation.update({ where: { id: generation.id }, data: { status: "COMPLETED", outputUrl: stored[0]?.url || null, outputUrls: stored.map((item) => item.url), completedAt: new Date(), errorMessage: null } });
@@ -57,9 +57,9 @@ export async function POST(request) {
     logRequest(request, { requestId, scope: "generations.create", status: 201 });
     return response;
   } catch (error) {
-    if (generation?.id) await prisma.generation.update({ where: { id: generation.id }, data: { status: "FAILED", errorMessage: error instanceof AiProviderError ? error.code : "GENERATION_FAILED" } }).catch(() => undefined);
+    if (generation?.id) await prisma.generation.update({ where: { id: generation.id }, data: { status: "FAILED", errorMessage: error?.code || "GENERATION_FAILED" } }).catch(() => undefined);
     const providerStatus = error?.code === "GOOGLE_VERTEX_NOT_CONFIGURED" || error?.code === "GOOGLE_STORAGE_NOT_CONFIGURED" ? 503 : 502;
-    const safeError = error instanceof AiProviderError ? new ApiError(providerStatus, error.code, providerStatus === 503 ? "Image generation is not configured yet." : "Image generation is temporarily unavailable.") : error;
+    const safeError = error instanceof AiProviderError ? new ApiError(providerStatus, error.code, providerStatus === 503 ? "Image generation is not configured yet." : error.code === "AI_PROVIDER_TIMEOUT" || error.code === "POLLINATIONS_IMAGE_GENERATION_FAILED" ? "The image provider took too long or failed. Please try again." : "Image generation is temporarily unavailable.") : error;
     const response = jsonError(safeError, { requestId });
     logRequest(request, { requestId, scope: "generations.create", status: response.status });
     return response;
