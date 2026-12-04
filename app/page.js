@@ -93,9 +93,9 @@ export default function HomePage() {
                     Original
                   </span>
                 </div>
-                <div className="relative flex items-center justify-center bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
-                  <div className="h-24 w-24 rounded-full bg-white/20 blur-xl" />
-                  <span className="absolute bottom-3 left-3 text-[10px] uppercase tracking-widest text-white/70">
+                <div className="relative overflow-hidden bg-zinc-900">
+                  <img src="/demo/edited.png" alt="Edited image" className="h-full w-full object-cover" />
+                  <span className="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-[10px] uppercase tracking-widest text-white">
                     Edited
                   </span>
                 </div>
