@@ -64,7 +64,9 @@ export async function POST(request) {
     return response;
   } catch (error) {
     if (generation?.id) await prisma.generation.update({ where: { id: generation.id }, data: { status: "FAILED", errorMessage: error?.code || "IMAGE_EDIT_FAILED" } }).catch(() => undefined);
-    const safeError = error instanceof AiProviderError ? new ApiError(error.code === "IMAGE_EDIT_UNSUPPORTED" ? 503 : 502, error.code, error.code === "IMAGE_EDIT_UNSUPPORTED" ? "Image editing is not supported by the configured provider." : "The image edit provider failed. Please try again.") : error;
+    const providerStatus = error?.code === "IMAGE_EDIT_UNSUPPORTED" ? 503 : error?.code === "POLLINATIONS_EDIT_CREDITS" ? 402 : error?.code === "POLLINATIONS_EDIT_AUTH" ? 502 : 502;
+    const providerMessage = error?.code === "IMAGE_EDIT_UNSUPPORTED" ? "Image editing is not supported by the configured provider." : error?.code === "POLLINATIONS_EDIT_CREDITS" ? "Pollinations image editing credits are unavailable. Please add credits or use another configured provider." : error?.code === "POLLINATIONS_EDIT_AUTH" ? "Pollinations authentication failed. Please check the server API key." : "The image edit provider failed. Please try again.";
+    const safeError = error instanceof AiProviderError ? new ApiError(providerStatus, error.code, providerMessage) : error;
     const response = jsonError(safeError, { requestId });
     logRequest(request, { requestId, scope: "generations.edit", status: response.status });
     return response;
