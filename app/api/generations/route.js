@@ -58,8 +58,9 @@ export async function POST(request) {
     return response;
   } catch (error) {
     if (generation?.id) await prisma.generation.update({ where: { id: generation.id }, data: { status: "FAILED", errorMessage: error?.code || "GENERATION_FAILED" } }).catch(() => undefined);
-    const providerStatus = error?.code === "GOOGLE_VERTEX_NOT_CONFIGURED" || error?.code === "GOOGLE_STORAGE_NOT_CONFIGURED" ? 503 : 502;
-    const safeError = error instanceof AiProviderError ? new ApiError(providerStatus, error.code, providerStatus === 503 ? "Image generation is not configured yet." : error.code === "AI_PROVIDER_TIMEOUT" || error.code === "POLLINATIONS_IMAGE_GENERATION_FAILED" ? "The image provider took too long or failed. Please try again." : "Image generation is temporarily unavailable.") : error;
+    const providerStatus = error?.code === "GOOGLE_VERTEX_NOT_CONFIGURED" || error?.code === "GOOGLE_STORAGE_NOT_CONFIGURED" ? 503 : error?.code === "POLLINATIONS_IMAGE_CREDITS" ? 402 : 502;
+    const providerMessage = providerStatus === 503 ? "Image generation is not configured yet." : error?.code === "POLLINATIONS_IMAGE_CREDITS" ? "Pollinations image generation credits are unavailable. Please add credits or use another configured provider." : error?.code === "POLLINATIONS_IMAGE_AUTH" ? "Pollinations authentication failed. Please check the server API key." : error?.code === "AI_PROVIDER_TIMEOUT" || error?.code === "POLLINATIONS_IMAGE_GENERATION_FAILED" ? "The image provider took too long or failed. Please try again." : "Image generation is temporarily unavailable.";
+    const safeError = error instanceof AiProviderError ? new ApiError(providerStatus, error.code, providerMessage) : error;
     const response = jsonError(safeError, { requestId });
     logRequest(request, { requestId, scope: "generations.create", status: response.status });
     return response;
