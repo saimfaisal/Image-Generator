@@ -89,13 +89,13 @@ export default function HomePage() {
               <div className="grid aspect-[4/3] grid-cols-2 gap-2 overflow-hidden rounded-xl">
                 <div className="relative overflow-hidden bg-zinc-900">
                   <img src="/demo/original.jpg" alt="Original image" className="h-full w-full object-cover" />
-                  <span className="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-[10px] uppercase tracking-widest text-white">
+                  <span style={{ color: "#ffffff" }} className="absolute bottom-3 left-3 rounded bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest !text-white">
                     Original
                   </span>
                 </div>
                 <div className="relative overflow-hidden bg-zinc-900">
                   <img src="/demo/edited.png" alt="Edited image" className="h-full w-full object-cover" />
-                  <span className="absolute bottom-3 left-3 rounded bg-black/50 px-2 py-1 text-[10px] uppercase tracking-widest text-white">
+                  <span style={{ color: "#ffffff" }} className="absolute bottom-3 left-3 rounded bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest !text-white">
                     Edited
                   </span>
                 </div>
