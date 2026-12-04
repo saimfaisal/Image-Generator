@@ -15,6 +15,7 @@ export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, 
   const streamRef = useRef(null);
   const timerRef = useRef(null);
   const chunksRef = useRef([]);
+  const promptInputRef = useRef(null);
   const [status, setStatus] = useState("idle");
   const [seconds, setSeconds] = useState(0);
   const [audioUrl, setAudioUrl] = useState("");
@@ -118,10 +119,17 @@ export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, 
 
   const canSubmit = value.trim() && !disabled && !transcribing && status !== "recording" && status !== "paused";
   const PromptSurface = showSubmit ? "form" : "div";
+  useEffect(() => {
+    const input = promptInputRef.current;
+    if (!input) return;
+    input.style.height = "auto";
+    input.style.height = `${input.scrollHeight}px`;
+  }, [value]);
+
   return <div className="space-y-2">
     <PromptSurface onSubmit={showSubmit ? onSubmit : undefined} className="flex items-end gap-2 rounded-2xl border border-white/[.09] bg-[#18181f] p-2 shadow-2xl shadow-black/20">
       <button type="button" onClick={status === "idle" ? startRecording : discardRecording} disabled={disabled || transcribing} className={`rounded-xl p-3 transition ${status === "idle" ? "text-violet-300 hover:bg-violet-500/10" : "text-red-300 hover:bg-red-500/10"}`} aria-label={status === "idle" ? "Record voice prompt" : "Delete recording"}>{status === "idle" ? <Mic size={18} /> : <Trash2 size={18} />}</button>
-      <textarea id={inputId} value={value} onChange={(event) => onChange(event.target.value)} rows={1} maxLength={maxLength} placeholder={placeholder} className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-2 py-3 text-sm outline-none placeholder:text-zinc-600" disabled={disabled} aria-label="Prompt text" />
+      <textarea ref={promptInputRef} id={inputId} value={value} onChange={(event) => onChange(event.target.value)} rows={1} maxLength={maxLength} placeholder={placeholder} className="min-h-11 flex-1 resize-none overflow-hidden bg-transparent px-2 py-3 text-sm leading-6 outline-none placeholder:text-zinc-600" disabled={disabled} aria-label="Prompt text" />
       {showSubmit && <button type="submit" disabled={!canSubmit} className="rounded-xl bg-violet-500 p-3 text-white transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Send message"><ArrowUp size={18} /></button>}
     </PromptSurface>
     {status !== "idle" && <div className="rounded-xl border border-violet-400/20 bg-violet-400/[.06] p-3" aria-live="polite">
