@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, LoaderCircle, Mic, Pause, Play, Square, Trash2, Volume2 } from "lucide-react";
+import { AttachmentPicker } from "@/components/studio/AttachmentPicker";
 
 const MIME_TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4", "audio/wav"];
 const MAX_PROMPT_LENGTH = 12000;
@@ -10,7 +11,7 @@ function formatDuration(seconds) {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, placeholder = "Ask PixelForge anything…", maxLength = MAX_PROMPT_LENGTH, showSubmit = true, inputId }) {
+export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, placeholder = "Ask PixelForge anything…", maxLength = MAX_PROMPT_LENGTH, showSubmit = true, inputId, attachments = [], onAttachmentsChange, showAttachmentFiles = true }) {
   const recorderRef = useRef(null);
   const streamRef = useRef(null);
   const timerRef = useRef(null);
@@ -129,9 +130,11 @@ export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, 
   return <div className="space-y-2">
     <PromptSurface onSubmit={showSubmit ? onSubmit : undefined} className="flex items-end gap-2 rounded-2xl border border-white/[.09] bg-[#18181f] p-2 shadow-2xl shadow-black/20">
       <button type="button" onClick={status === "idle" ? startRecording : discardRecording} disabled={disabled || transcribing} className={`rounded-xl p-3 transition ${status === "idle" ? "text-violet-300 hover:bg-violet-500/10" : "text-red-300 hover:bg-red-500/10"}`} aria-label={status === "idle" ? "Record voice prompt" : "Delete recording"}>{status === "idle" ? <Mic size={18} /> : <Trash2 size={18} />}</button>
+      {onAttachmentsChange && <AttachmentPicker files={attachments} onChange={onAttachmentsChange} disabled={disabled || transcribing} compact showFiles={false} />}
       <textarea ref={promptInputRef} id={inputId} value={value} onChange={(event) => onChange(event.target.value)} rows={1} maxLength={maxLength} placeholder={placeholder} className="min-h-11 flex-1 resize-none overflow-hidden bg-transparent px-2 py-3 text-sm leading-6 outline-none placeholder:text-zinc-600" disabled={disabled} aria-label="Prompt text" />
       {showSubmit && <button type="submit" disabled={!canSubmit} className="rounded-xl bg-violet-500 p-3 text-white transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Send message"><ArrowUp size={18} /></button>}
     </PromptSurface>
+    {onAttachmentsChange && showAttachmentFiles && <AttachmentPicker files={attachments} onChange={onAttachmentsChange} disabled={disabled || transcribing} showButton={false} />}
     {status !== "idle" && <div className="rounded-xl border border-violet-400/20 bg-violet-400/[.06] p-3" aria-live="polite">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {(status === "recording" || status === "paused") && <><span className={`flex items-center gap-2 font-medium ${status === "recording" ? "text-red-300" : "text-amber-200"}`}><span className={`h-2 w-2 rounded-full ${status === "recording" ? "animate-pulse bg-red-400" : "bg-amber-300"}`} />{status === "recording" ? "Recording" : "Paused"}</span><span className="font-mono text-zinc-400">{formatDuration(seconds)}</span><div className="ml-auto flex items-center gap-1">{[1, 2, 3, 2, 4, 3, 1].map((height, index) => <span key={index} className={`w-1 rounded-full bg-violet-300/70 ${status === "recording" ? "animate-pulse" : ""}`} style={{ height: `${height * 4}px`, animationDelay: `${index * 80}ms` }} />)}</div><button type="button" onClick={togglePause} className="rounded-lg p-2 text-zinc-300 hover:bg-white/10" aria-label={status === "recording" ? "Pause recording" : "Resume recording"}>{status === "recording" ? <Pause size={15} /> : <Play size={15} />}</button><button type="button" onClick={stopRecording} className="rounded-lg p-2 text-red-300 hover:bg-red-500/10" aria-label="Stop recording"><Square size={15} /></button></>}
