@@ -12,6 +12,12 @@ button, input, textarea, select { font: inherit; }
 .grid-bg { background-image: linear-gradient(rgba(24,24,27,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(24,24,27,.045) 1px, transparent 1px); background-size: 32px 32px; }
 ::selection { background: rgba(139,92,246,.4); }
 
+@media (max-width: 640px) {
+  main { width: 100%; min-width: 0; overflow-x: clip; padding-left: 1rem !important; padding-right: 1rem !important; }
+  main > div { width: 100%; min-width: 0; max-width: 100%; margin-left: auto; margin-right: auto; }
+  main > div > div { min-width: 0; max-width: 100%; }
+}
+
 /* Light workspace theme. The product UI uses dark utility classes for its
    original workspace; these mappings keep the same layout while making the
    selected light appearance readable and consistent. */
