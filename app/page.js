@@ -1,279 +1,43 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Check,
-  Eraser,
-  ImagePlus,
-  Layers3,
-  Scan,
-  Sparkles,
-  WandSparkles,
-  UploadCloud,
-} from "lucide-react";
+import { ArrowRight, Bot, Check, Clapperboard, FileImage, ImagePlus, Mic, Play, Sparkles, UploadCloud, WandSparkles } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { FAQ } from "@/components/landing/FAQ";
+import { Reveal } from "@/components/landing/Reveal";
 
 const features = [
-  [
-    WandSparkles,
-    "AI Image Editing",
-    "Direct your edits with natural language.",
-  ],
-  [
-    Layers3,
-    "Background Replacement",
-    "Put every subject in the right setting.",
-  ],
-  [Eraser, "Object Removal", "Clean up distractions with intention."],
-  [Sparkles, "Generative Fill", "Extend the frame beyond the original."],
-  [Scan, "Image Enhancement", "Bring clarity and detail to every pixel."],
-  [
-    ImagePlus,
-    "AI Image Generation",
-    "Start with a blank canvas and a thought.",
-  ],
+  [Bot, "AI chat assistant", "Shape briefs, ideas, and creative direction in a focused conversation.", "/chat"],
+  [ImagePlus, "Image generation", "Turn a clear prompt into a visual direction from the image workspace.", "/generate"],
+  [WandSparkles, "Image editing", "Upload a reference and describe the edit you want to explore.", "/generate"],
+  [Clapperboard, "Video generation", "Prepare text-to-video jobs when your configured provider is ready.", "/video"],
+  [FileImage, "Reference images", "Keep visual context close to the prompt when working through an edit.", "/generate"],
+  [Mic, "Voice prompts", "Speak the idea naturally with the built-in voice prompt input.", "/chat"],
+];
+
+const steps = [
+  ["01", Sparkles, "Describe your idea", "Start with a prompt, a conversation, a reference image, or your voice."],
+  ["02", WandSparkles, "Let the workspace shape it", "Move between chat, images, editing, and motion without losing context."],
+  ["03", ArrowRight, "Download your result", "Review what was created and take the next version with you."],
+];
+
+const plans = [
+  ["Free", "$0", "For exploring the workspace", ["12 projects", "48 image previews", "Community guidance"]],
+  ["Pro", "$24", "For creators in their flow", ["Unlimited projects", "Advanced tools", "Priority workspace"]],
+  ["Enterprise", "Custom", "For teams building at scale", ["Shared workspaces", "Flexible controls", "Dedicated support"]],
 ];
 
 export default function HomePage() {
-  return (
-    <main className="mesh-bg overflow-hidden">
-      <Navbar />
-      <section className="mx-auto grid max-w-7xl items-center gap-16 px-6 pb-28 pt-20 lg:grid-cols-[1.05fr_.95fr] lg:px-10">
-        <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3.5 py-2 text-xs font-semibold text-violet-300">
-            <Sparkles size={14} /> THE CREATIVE OS FOR YOUR IDEAS
-          </div>
-          <h1 className="display-font max-w-3xl text-5xl font-bold leading-[1.03] tracking-tight sm:text-7xl">
-            Create beyond{" "}
-            <span className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-indigo-300 bg-clip-text text-transparent">
-              imagination
-            </span>{" "}
-            with AI.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-zinc-400">
-            Transform ordinary images into extraordinary visuals with the power
-            of artificial intelligence.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              href="/dashboard"
-              className="rounded-xl bg-violet-500 px-6 py-3.5 font-semibold shadow-xl shadow-violet-500/20 hover:bg-violet-400"
-            >
-              Start creating <ArrowRight className="ml-2 inline" size={17} />
-            </Link>
-            <a
-              href="#features"
-              className="rounded-xl border border-zinc-700 px-6 py-3.5 font-semibold text-zinc-300 hover:border-violet-400"
-            >
-              Explore features
-            </a>
-          </div>
-          <div className="mt-8 flex items-center gap-4 text-xs text-zinc-500">
-            <Check className="text-emerald-400" size={15} /> No credit card
-            required <Check className="text-emerald-400" size={15} /> Built for
-            creators
-          </div>
-        </div>
-        <div className="relative">
-          <div className="absolute -inset-10 rounded-full bg-violet-500/10 blur-3xl" />
-          <div className="relative rounded-3xl border border-white/10 bg-[#141419] p-3 shadow-2xl">
-            <div className="rounded-2xl border border-white/10 bg-[#0d0d11] p-5">
-              <div className="mb-5 flex items-center justify-between">
-                <span className="text-xs text-zinc-500">
-                  BEFORE / AFTER PREVIEW
-                </span>
-                <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-300">
-                  DEMO
-                </span>
-              </div>
-              <div className="grid aspect-[4/3] grid-cols-2 gap-2 overflow-hidden rounded-xl">
-                <div className="relative overflow-hidden bg-zinc-900">
-                  <img src="/demo/original.jpg" alt="Original image" className="h-full w-full object-cover" />
-                  <span style={{ color: "#ffffff" }} className="absolute bottom-3 left-3 rounded bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest !text-white">
-                    Original
-                  </span>
-                </div>
-                <div className="relative overflow-hidden bg-zinc-900">
-                  <img src="/demo/edited.png" alt="Edited image" className="h-full w-full object-cover" />
-                  <span style={{ color: "#ffffff" }} className="absolute bottom-3 left-3 rounded bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest !text-white">
-                    Edited
-                  </span>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/70 p-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300">
-                  <WandSparkles size={16} />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold">
-                    A clearer creative direction
-                  </p>
-                  <p className="text-[10px] text-zinc-600">
-                    Natural language, visual results.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="features" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-        <div className="mb-12 max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-400">
-            One intelligent workspace
-          </p>
-          <h2 className="display-font mt-3 text-3xl font-semibold sm:text-4xl">
-            Everything you need to make the idea real.
-          </h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(([Icon, title, text]) => (
-            <div
-              key={title}
-              className="group rounded-2xl border border-zinc-800 bg-[#18181f] p-6 transition hover:-translate-y-1 hover:border-violet-400/40"
-            >
-              <div className="mb-8 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
-                <Icon size={19} />
-              </div>
-              <h3 className="font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section
-        id="how-it-works"
-        className="border-y border-zinc-800/70 bg-[#101014] px-6 py-24"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-400">
-              How it works
-            </p>
-            <h2 className="display-font mt-3 text-3xl font-semibold">
-              From thought to visual in three moves.
-            </h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {[
-              [
-                UploadCloud,
-                "01",
-                "Upload your image",
-                "Bring a photo, sketch, or starting point into your workspace.",
-              ],
-              [
-                WandSparkles,
-                "02",
-                "Describe your changes",
-                "Tell PixelForge what you want to see in plain language.",
-              ],
-              [
-                ArrowRight,
-                "03",
-                "Download your creation",
-                "Review the direction and take your finished visual with you.",
-              ],
-            ].map(([Icon, number, title, text]) => (
-              <div
-                key={number}
-                className="rounded-2xl border border-zinc-800 bg-[#18181f] p-6"
-              >
-                <span className="text-sm font-semibold text-violet-400">
-                  {number}
-                </span>
-                <Icon className="my-8 text-zinc-300" size={24} />
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="pricing" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-        <div className="mb-12 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-400">
-            Illustrative pricing
-          </p>
-          <h2 className="display-font mt-3 text-3xl font-semibold">
-            A plan for every kind of maker.
-          </h2>
-        </div>
-        <div className="grid gap-4 lg:grid-cols-3">
-          {[
-            [
-              "Free",
-              "$0",
-              "For exploring the workspace",
-              ["12 projects", "48 image previews", "Community guidance"],
-            ],
-            [
-              "Pro",
-              "$24",
-              "For creators in their flow",
-              ["Unlimited projects", "Advanced tools", "Priority workspace"],
-            ],
-            [
-              "Enterprise",
-              "Custom",
-              "For teams building at scale",
-              ["Shared workspaces", "Flexible controls", "Dedicated support"],
-            ],
-          ].map(([name, price, text, items], index) => (
-            <div
-              key={name}
-              className={`rounded-2xl border p-6 ${index === 1 ? "border-violet-400/50 bg-violet-500/10" : "border-zinc-800 bg-[#18181f]"}`}
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="font-semibold">{name}</h3>
-                {index === 1 && (
-                  <span className="rounded-full bg-violet-500 px-2 py-1 text-[10px] font-semibold">
-                    Popular
-                  </span>
-                )}
-              </div>
-              <p className="display-font mt-6 text-4xl font-semibold">
-                {price}
-                <span className="text-sm font-normal text-zinc-500">
-                  {price !== "Custom" && "/ month"}
-                </span>
-              </p>
-              <p className="mt-2 text-sm text-zinc-500">{text}</p>
-              <ul className="mt-6 space-y-3 text-sm text-zinc-400">
-                {items.map((item) => (
-                  <li key={item}>
-                    <Check className="mr-2 inline text-emerald-400" size={15} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <button className="mt-8 w-full rounded-xl border border-zinc-700 py-3 text-sm font-semibold hover:border-violet-400">
-                Choose {name}
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section id="faq" className="px-6 py-24">
-        <div className="mb-10 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-400">
-            FAQ
-          </p>
-          <h2 className="display-font mt-3 text-3xl font-semibold">
-            A few useful answers.
-          </h2>
-        </div>
-        <FAQ />
-      </section>
-      <footer className="border-t border-zinc-800 px-6 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-zinc-500 sm:flex-row">
-          <span className="display-font font-semibold text-zinc-200">
-            PixelForge <span className="text-violet-400">AI</span>
-          </span>
-          <span>© 2025 PixelForge AI. Built for the next idea.</span>
-          <span>Product · Company · Socials</span>
-        </div>
-      </footer>
-    </main>
-  );
+  return <main className="landing-page overflow-hidden bg-[#fbfaff] text-zinc-950">
+    <Navbar />
+    <section className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-16 lg:grid-cols-[.96fr_1.04fr] lg:px-10 lg:pb-32 lg:pt-24">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-violet-300/25 blur-3xl" />
+      <Reveal className="relative z-10" delay={40}><div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/70 px-3.5 py-2 text-xs font-semibold uppercase tracking-[.16em] text-violet-600 shadow-sm"><Sparkles size={14} /> One intelligent creative workspace</div><h1 className="display-font max-w-3xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">Create beyond <span className="text-violet-600">imagination</span> with AI.</h1><p className="mt-7 max-w-xl text-lg leading-8 text-zinc-600">One intelligent workspace for conversations, image creation, image editing, and AI-powered video generation.</p><div className="mt-9 flex flex-wrap gap-3"><Link href="/dashboard" className="inline-flex items-center rounded-xl bg-zinc-950 px-5 py-3.5 font-semibold text-white shadow-xl shadow-violet-500/15 transition hover:-translate-y-0.5 hover:bg-violet-600">Start creating <ArrowRight className="ml-2" size={17} /></Link><a href="#features" className="inline-flex items-center rounded-xl border border-zinc-200 bg-white/70 px-5 py-3.5 font-semibold text-zinc-700 transition hover:-translate-y-0.5 hover:border-violet-300 hover:text-violet-700">Explore features</a></div><div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-500"><span className="inline-flex items-center gap-2"><Check className="text-emerald-500" size={15} /> No credit card required</span><span className="inline-flex items-center gap-2"><Check className="text-emerald-500" size={15} /> Built for creators</span></div></Reveal>
+      <Reveal className="relative z-10" delay={160}><div className="relative mx-auto w-full max-w-xl"><div className="absolute -inset-8 rounded-[3rem] bg-violet-400/20 blur-3xl" /><div className="relative rounded-[2rem] border border-white/80 bg-white/75 p-3 shadow-2xl shadow-violet-200/70 backdrop-blur-xl"><div className="rounded-[1.5rem] border border-violet-100 bg-[#17121f] p-5 text-white sm:p-6"><div className="mb-5 flex items-center justify-between"><div><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-violet-200">PixelForge workspace</p><p className="mt-1 text-sm font-semibold">A clear direction, in one place.</p></div><span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-[10px] text-emerald-200">Preview</span></div><div className="grid grid-cols-[1.2fr_.8fr] gap-3"><div className="relative min-h-64 overflow-hidden rounded-2xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-orange-300"><img src="/demo/edited.png" alt="Creative preview" className="h-full w-full object-cover mix-blend-screen opacity-80" /><div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/20 bg-black/30 p-3 backdrop-blur"><div className="flex items-center gap-2 text-xs"><WandSparkles size={14} /> Image direction refined</div><div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20"><span className="block h-full w-4/5 rounded-full bg-white" /></div></div></div><div className="space-y-3"><div className="rounded-2xl border border-white/10 bg-white/10 p-4"><div className="flex items-center gap-2 text-violet-200"><Bot size={16} /><span className="text-[10px] uppercase tracking-widest">AI chat</span></div><p className="mt-3 text-sm leading-6 text-white/80">“Make it calmer, brighter, and more editorial.”</p><div className="mt-3 flex gap-1"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-200" /><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-200 [animation-delay:120ms]" /><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-200 [animation-delay:240ms]" /></div></div><div className="rounded-2xl border border-white/10 bg-white/10 p-4"><div className="flex items-center gap-2 text-orange-200"><Clapperboard size={16} /><span className="text-[10px] uppercase tracking-widest">Motion</span></div><div className="mt-4 flex items-center justify-between"><span className="text-xs text-white/60">Ready when configured</span><Play size={16} /></div></div></div></div><div className="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-white/60"><UploadCloud size={15} className="text-violet-200" /> Drop a reference, prompt, or voice note</div></div></div></div></Reveal>
+    </section>
+    <section id="features" className="border-y border-violet-100 bg-white px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl"><Reveal><p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-600">One intelligent workspace</p><h2 className="display-font mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">Everything you need to make the idea real.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-500">Move from an unfinished thought to a sharper visual direction with tools that stay connected.</p></Reveal><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(([Icon, title, text, href], index) => <Reveal key={title} delay={index * 45}><Link href={href} className="group block h-full rounded-3xl border border-zinc-200 bg-[#fbfaff] p-6 transition duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-100"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 transition group-hover:rotate-6 group-hover:bg-violet-600 group-hover:text-white"><Icon size={20} /></div><h3 className="mt-8 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p><span className="mt-6 block text-xs font-semibold text-violet-600">Open workspace <ArrowRight className="ml-1 inline transition group-hover:translate-x-1" size={14} /></span></Link></Reveal>)}</div></div></section>
+    <section id="how-it-works" className="px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl"><Reveal className="text-center"><p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-600">How it works</p><h2 className="display-font mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">From thought to visual in three moves.</h2></Reveal><div className="mt-12 grid gap-5 md:grid-cols-3">{steps.map(([number, Icon, title, text], index) => <Reveal key={number} delay={index * 70}><div className="relative h-full rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm"><span className="text-sm font-semibold text-violet-600">{number}</span><div className="my-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-950 text-white"><Icon size={21} /></div><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p></div></Reveal>)}</div></div></section>
+    <section id="showcase" className="border-y border-violet-100 bg-[#f5f1ff] px-6 py-24 lg:px-10"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center"><Reveal><p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-600">A workspace built around momentum</p><h2 className="display-font mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Keep the idea moving, even when the format changes.</h2><p className="mt-5 max-w-xl text-sm leading-7 text-zinc-600">Start with a conversation, add a reference image, create a still, or prepare a motion job. The product makes each next step visible without pretending incomplete provider paths are live.</p><Link href="/dashboard" className="mt-8 inline-flex items-center rounded-xl bg-zinc-950 px-5 py-3 font-semibold text-white transition hover:bg-violet-600">Open the workspace <ArrowRight className="ml-2" size={17} /></Link></Reveal><Reveal delay={120}><div className="grid gap-4 sm:grid-cols-2"><div className="rounded-3xl border border-white bg-white p-4 shadow-lg shadow-violet-200/40 sm:translate-y-8"><div className="overflow-hidden rounded-2xl bg-zinc-100"><img src="/demo/original.jpg" alt="Original reference preview" className="aspect-[4/3] w-full object-cover" /></div><div className="mt-4 flex items-center justify-between"><span className="text-sm font-semibold">Reference input</span><UploadCloud size={16} className="text-violet-500" /></div></div><div className="rounded-3xl border border-white bg-zinc-950 p-4 text-white shadow-lg shadow-violet-300/30"><div className="overflow-hidden rounded-2xl bg-violet-950"><img src="/demo/edited.png" alt="Edited preview" className="aspect-[4/3] w-full object-cover opacity-90" /></div><div className="mt-4 flex items-center justify-between"><span className="text-sm font-semibold">Image direction</span><Sparkles size={16} className="text-violet-300" /></div></div><div className="rounded-3xl border border-white bg-white p-5 shadow-lg shadow-violet-200/40 sm:col-span-2"><div className="flex items-start gap-4"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600"><Bot size={19} /></div><div><p className="text-xs font-semibold uppercase tracking-widest text-violet-600">Chat context</p><p className="mt-2 text-sm leading-6 text-zinc-600">“Bring the same warm editorial mood into the next variation.”</p></div></div></div></div></Reveal></div></section>
+    <section id="pricing" className="px-6 py-24 lg:px-10"><div className="mx-auto max-w-7xl"><Reveal className="text-center"><p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-600">Illustrative pricing</p><h2 className="display-font mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">A plan for every kind of maker.</h2><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-zinc-500">Current pricing remains illustrative until billing and subscription workflows are connected.</p></Reveal><div className="mt-12 grid gap-4 lg:grid-cols-3">{plans.map(([name, price, text, items], index) => <Reveal key={name} delay={index * 70}><div className={`h-full rounded-3xl border p-7 ${index === 1 ? "border-violet-400 bg-violet-600 text-white shadow-xl shadow-violet-200" : "border-zinc-200 bg-white"}`}><div className="flex items-center justify-between"><h3 className="font-semibold">{name}</h3>{index === 1 && <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold">Popular</span>}</div><p className="display-font mt-8 text-4xl font-semibold">{price}<span className={`text-sm font-normal ${index === 1 ? "text-violet-100" : "text-zinc-500"}`}>{price !== "Custom" && " / month"}</span></p><p className={`mt-2 text-sm ${index === 1 ? "text-violet-100" : "text-zinc-500"}`}>{text}</p><ul className={`mt-7 space-y-3 text-sm ${index === 1 ? "text-violet-50" : "text-zinc-500"}`}>{items.map((item) => <li key={item}><Check className="mr-2 inline" size={15} />{item}</li>)}</ul><button disabled className={`mt-8 w-full rounded-xl py-3 text-sm font-semibold ${index === 1 ? "border border-white/30 text-white" : "border border-zinc-200 text-zinc-500"}`}>Payments coming later</button></div></Reveal>)}</div></div></section>
+    <section id="faq" className="bg-white px-6 py-24 lg:px-10"><Reveal className="mb-10 text-center"><p className="text-xs font-semibold uppercase tracking-[.2em] text-violet-600">FAQ</p><h2 className="display-font mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">A few useful answers.</h2></Reveal><FAQ /></section>
+    <footer className="border-t border-zinc-200 bg-[#fbfaff] px-6 py-10 lg:px-10"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-zinc-500 sm:flex-row"><span className="display-font font-semibold text-zinc-950">PixelForge <span className="text-violet-600">AI</span></span><span>© 2025 PixelForge AI. Built for the next idea.</span><span>Product · Company · Socials</span></div></footer>
+  </main>;
 }
