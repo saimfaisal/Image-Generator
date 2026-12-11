@@ -18,6 +18,16 @@ button, input, textarea, select { font: inherit; }
   main > div > div { min-width: 0; max-width: 100%; }
 }
 
+@media (max-width: 768px) {
+  .generate-page { width: 100%; max-width: 100%; }
+  .generate-page > .grid { width: 100%; min-width: 0; }
+  .generate-page > .grid > .rounded-2xl,
+  .generate-page > .rounded-2xl { width: 100%; max-width: 100%; min-width: 0; }
+  .generate-page form,
+  .generate-page form > div,
+  .generate-page textarea { width: 100%; min-width: 0; max-width: 100%; }
+}
+
 /* Light workspace theme. The product UI uses dark utility classes for its
    original workspace; these mappings keep the same layout while making the
    selected light appearance readable and consistent. */
