@@ -17,7 +17,7 @@ async function sendResetEmail({ email, resetUrl }) {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email], subject: "Reset your PixelForge AI password", html: `<p>Reset your password using this link:</p><p><a href="${resetUrl}">Reset password</a></p><p>This link expires in one hour.</p>` }),
+      body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [email], subject: "Reset your HUNTER STDIO password", html: `<p>Reset your password using this link:</p><p><a href="${resetUrl}">Reset password</a></p><p>This link expires in one hour.</p>` }),
     });
     return response.ok;
   } catch {

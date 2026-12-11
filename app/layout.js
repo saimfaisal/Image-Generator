@@ -2,7 +2,7 @@ import "./globals.css";
 import { AuthSessionProvider } from "@/components/auth/SessionProvider";
 
 export const metadata = {
-  title: "PixelForge AI — Creative image tools",
+  title: "HUNTER STDIO — Creative image tools",
   description: "A premium workspace for creating and refining visual ideas.",
 };
 

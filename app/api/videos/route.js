@@ -9,7 +9,7 @@ import { videoCreateSchema } from "@/lib/validations/video";
 
 function outputUri(videoId) {
   const bucket = process.env.GOOGLE_CLOUD_STORAGE_BUCKET;
-  const prefix = (process.env.GOOGLE_VIDEO_OUTPUT_PREFIX || "pixelforge-video-output").replace(/^\/+|\/+$/g, "");
+  const prefix = (process.env.GOOGLE_VIDEO_OUTPUT_PREFIX || "hunter-stdio-video-output").replace(/^\/+|\/+$/g, "");
   return bucket ? `gs://${bucket}/${prefix}/${videoId}/` : null;
 }
 

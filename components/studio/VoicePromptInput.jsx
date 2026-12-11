@@ -11,7 +11,7 @@ function formatDuration(seconds) {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
-export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, placeholder = "Ask PixelForge anything…", maxLength = MAX_PROMPT_LENGTH, showSubmit = true, inputId, attachments = [], onAttachmentsChange, showAttachmentFiles = true }) {
+export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, placeholder = "Ask HUNTER STDIO anything…", maxLength = MAX_PROMPT_LENGTH, showSubmit = true, inputId, attachments = [], onAttachmentsChange, showAttachmentFiles = true }) {
   const recorderRef = useRef(null);
   const streamRef = useRef(null);
   const timerRef = useRef(null);
@@ -73,7 +73,7 @@ export function VoicePromptInput({ value, onChange, onSubmit, disabled = false, 
         const blob = new Blob(chunksRef.current, { type });
         if (!blob.size) { setError("The recording was empty. Please record again."); setStatus("idle"); return; }
         const extension = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : type.includes("wav") ? "wav" : "webm";
-        setAudioFile(new File([blob], `pixelforge-recording.${extension}`, { type }));
+        setAudioFile(new File([blob], `hunter-stdio-recording.${extension}`, { type }));
         setAudioUrl(URL.createObjectURL(blob));
         setStatus("preview");
       };
