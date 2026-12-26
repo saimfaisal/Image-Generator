@@ -3,6 +3,7 @@ import { getRequestId, logRequest } from "@/lib/api/request";
 import { requireAuthenticatedUser } from "@/lib/auth/server";
 import { getGoogleConfigStatus } from "@/lib/google/config";
 import { getImageProviderStatus } from "@/lib/ai";
+import { getVideoProviderStatus } from "@/lib/ai/video";
 
 export async function GET(request) {
   const requestId = getRequestId(request);
@@ -10,7 +11,8 @@ export async function GET(request) {
     await requireAuthenticatedUser();
     const google = getGoogleConfigStatus();
     const image = getImageProviderStatus();
-    const configuration = image.provider === "google-vertex-ai" ? google : { provider: image.provider, image, storage: { configured: image.configured }, vertexAi: { configured: false }, video: { configured: false } };
+    const video = getVideoProviderStatus();
+    const configuration = image.provider === "google-vertex-ai" && video.provider === "google-vertex-ai" ? google : { provider: image.provider, image, video, storage: { configured: image.configured }, vertexAi: { configured: false } };
     const response = jsonSuccess({ configuration }, { requestId });
     logRequest(request, { requestId, scope: "platform.config", status: 200 });
     return response;
