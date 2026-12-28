@@ -13,6 +13,19 @@ button, input, textarea, select { font: inherit; }
 .grid-bg { background-image: linear-gradient(rgba(24,24,27,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(24,24,27,.045) 1px, transparent 1px); background-size: 32px 32px; }
 ::selection { background: rgba(139,92,246,.4); }
 
+@keyframes hunter-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .65; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+@keyframes hunter-loader-fade {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+
+.hunter-bounce-dot { animation: hunter-bounce .9s ease-in-out infinite; }
+.hunter-loader-text { animation: hunter-loader-fade 1.8s ease-in-out infinite; }
+
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--reveal-delay, 0ms); }
 .reveal-visible { opacity: 1; transform: translateY(0); }
 .landing-page .text-white { color: #fff !important; }
